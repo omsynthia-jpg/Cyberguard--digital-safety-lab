@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERGUARD | Digital Safety Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eef5ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#0d2039;border-bottom:1px solid #244363;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#51e6d0}
+.logo span{display:block;font-size:10px;color:#9bb4ce;letter-spacing:3px}
+nav{padding:15px;background:#102641;display:flex;gap:10px;overflow-x:auto}
+nav button{background:#1b3553;color:white;border:1px solid #34516e;padding:11px;border-radius:8px;white-space:nowrap}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.hero{padding:35px 10px}
+.hero small{color:#51e6d0;letter-spacing:3px}
+h1{font-size:42px;line-height:1.1}
+h1 span{color:#51e6d0}
+p{color:#aebfd2;line-height:1.6}
+.card{background:#10243e;border:1px solid #294666;border-radius:15px;padding:22px;margin:15px 0}
+.card h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;background:#071426;color:white;border:1px solid #355271;border-radius:8px;font-size:15px}
+textarea{min-height:110px}
+.action{background:#50dfce;color:#061c2c;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin:8px 0;cursor:pointer}
+.secondary{background:#244363;color:white;border:0;padding:11px;border-radius:8px}
+.result{padding:14px;margin-top:12px;background:#071426;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
+.hidden{display:none}
+.stat{font-size:26px;color:#51e6d0;font-weight:bold}
+footer{text-align:center;padding:25px;color:#829ab5;border-top:1px solid #294666;margin-top:40px;font-size:12px}
+li{margin:12px 0;color:#c6d5e6}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⛨ CYBERGUARD
+<span>DIGITAL SAFETY LAB</span></div>
+<div style="color:#51e6d0;font-size:12px">● ONLINE</div>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('scanner')">Scam Detector</button>
+<button onclick="show('password')">Password Lab</button>
+<button onclick="show('academy')">Academy</button>
+<button onclick="show('quiz')">Knowledge Test</button>
+<button onclick="show('about')">About Us</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="hero">
+<small>YOUR DIGITAL SECURITY STARTS HERE</small>
+<h1>Think Before You Click.<br><span>Stay One Step Safer.</span></h1>
+<p>Welcome to CYBERGUARD, a digital safety and cybersecurity education platform designed to help people understand online threats and protect their digital lives.</p>
+<button class="action" onclick="show('scanner')">Explore Security Tools →</button>
+</div>
+
+<div class="grid">
+<div class="card"><div class="stat">01</div><h2>Scam Detection</h2><p>Examine suspicious messages for common scam warning signs.</p></div>
+<div class="card"><div class="stat">02</div><h2>Password Security</h2><p>Generate random passphrases for better account protection.</p></div>
+<div class="card"><div class="stat">03</div><h2>Cyber Academy</h2><p>Learn cybersecurity concepts and ethical hacking principles.</p></div>
+<div class="card"><div class="stat">04</div><h2>Knowledge Tests</h2><p>Challenge yourself with interactive cybersecurity questions.</p></div>
+</div>
+</section>
+
+<section id="scanner" class="hidden">
+<div class="card">
+<h2>🔎 Suspicious Message Detector</h2>
+<p>Paste a suspicious message below. CYBERGUARD will check for common warning signs.</p>
+<textarea id="message" placeholder="Paste your suspicious message here..."></textarea>
+<button class="action" onclick="scan()">Analyse Message</button>
+<div id="scanResult" class="result hidden"></div>
+<p><small>This is a basic educational keyword checker, not a complete scam detector.</small></p>
+</div>
+</section>
+
+<section id="password" class="hidden">
+<div class="card">
+<h2>🔐 Password Laboratory</h2>
+<p>Generate a random passphrase on your device.</p>
+<label>Number of words</label>
+<select id="length"><option>4</option><option selected>5</option><option>6</option></select>
+<button class="action" onclick="generate()">Generate Passphrase</button>
+<div id="passwordResult" class="result hidden"></div>
+</div>
+</section>
+
+<section id="academy" class="hidden">
+<h2>🎓 CYBERGUARD Academy</h2>
+<p>Build your cybersecurity knowledge one lesson at a time.</p>
+<div class="card"><h2>Lesson 1: Ethical Hacking</h2><p>Ethical hacking involves testing computer systems with permission to identify security weaknesses before malicious attackers exploit them.</p></div>
+<div class="card"><h2>Lesson 2: Phishing</h2><p>Phishing is a technique used by criminals to trick people into revealing sensitive information through deceptive messages and websites.</p></div>
+<div class="card"><h2>Lesson 3: Network Security</h2><p>Network security involves protecting connected computers and devices against unauthorised access and cyber threats.</p></div>
+<div class="card"><h2>Lesson 4: Encryption</h2><p>Encryption transforms readable information into an encoded form so that unauthorised people cannot easily understand it.</p></div>
+<div class="card"><h2>Lesson 5: Digital Privacy</h2><p>Protect your personal information, use privacy settings and be careful about what you share online.</p></div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<h2>🧠 Cybersecurity Knowledge Test</h2>
+<p>Test your understanding of cybersecurity.</p>
+<div id="questions"></div>
+<button class="action" onclick="markQuiz()">Submit Answers</button>
+<div id="quizResult" class="result hidden"></div>
+</div>
+</section>
+
+<section id="about" class="hidden">
+<div class="card">
+<h2>About CYBERGUARD</h2>
+<p>CYBERGUARD Digital Safety Lab is an educational cybersecurity project focused on improving digital awareness, promoting responsible technology use and introducing beginners to cybersecurity.</p>
+<h3>Our Mission</h3>
+<p>To make cybersecurity knowledge easier to understand and accessible to everyone.</p>
+<h3>Our Principles</h3>
+<ul>
+<li>Responsible technology use.</li>
+<li>Ethical cybersecurity education.</li>
+<li>Digital privacy awareness.</li>
+<li>Safe and informed internet use.</li>
+</ul>
+<h3>Our Vision</h3>
+<p>A digitally informed world where people understand how to recognise threats and protect their information.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+CYBERGUARD DIGITAL SAFETY LAB<br>
+Think Before You Click. Stay One Step Safer.<br><br>
+An independent educational prototype.
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+}
+
+function scan(){
+let t=document.getElementById('message').value.toLowerCase();
+let r=document.getElementById('scanResult');
+if(!t.trim()){alert('Please enter a message first.');return;}
+let checks=[
+['Urgent or threatening language',/urgent|immediately|suspended|blocked|expire now/],
+['Password or verification code request',/password|otp|verification code|pin/],
+['Unexpected prize or reward',/won|winner|prize|free money|lottery/],
+['Suspicious links or downloads',/click here|click this|bit.ly|download now/],
+['Payment pressure',/gift card|bitcoin|transfer money|pay a fee/]
+];
+let found=checks.filter(x=>x[1].test(t));
+r.classList.remove('hidden');
+if(found.length){
+r.innerHTML='<b style="color:#ffbb70">⚠ WARNING SIGNS FOUND</b><br><br>'+found.map(x=>'• '+x[0]).join('<br>')+'<br><br>Review this message carefully. Verify the sender independently.';
+}else{
+r.innerHTML='<b style="color:#51e6d0">No listed warning signs detected.</b><br><br>This does NOT mean the message is safe. Always verify unexpected messages independently.';
+}
+}
+
+const words=['amber','bamboo','beacon','comet','coral','crystal','falcon','forest','galaxy','harbor','island','lantern','maple','meteor','ocean','orbit','planet','river','silver','summit','velvet','violet','willow','rocket','garden','sunset','tiger','cedar','dolphin','meadow'];
+
+function generate(){
+let n=Number(document.getElementById('length').value);
+let result=[];
+let random=new Uint32Array(n);
+crypto.getRandomValues(random);
+for(let i=0;i<n;i++)result.push(words[random[i]%words.length]);
+let p=result.join('-');
+document.getElementById('passwordResult').classList.remove('hidden');
+document.getElementById('passwordResult').innerHTML='<b>Your new passphrase:</b><br><br><strong style="color:#51e6d0;overflow-wrap:anywhere">'+p+'</strong><br><br><button class="secondary" onclick="navigator.clipboard.writeText(\''+p+'\')">Copy Passphrase</button><p>Use a different password for every account. Store it securely and never share it.</p>';
+}
+
+const quiz=[
+{q:'What is ethical hacking?',a:['Breaking into accounts','Testing systems with permission','Stealing passwords'],correct:1},
+{q:'What is phishing?',a:['A type of scam','A computer screen','A programming language'],correct:0},
+{q:'Should you share your OTP with strangers?',a:['Yes','Only sometimes','Never'],correct:2},
+{q:'What does encryption do?',a:['Deletes files','Encodes information','Turns off a computer'],correct:1},
+{q:'What should you do before security testing a website?',a:['Get permission','Guess the password','Ignore the owner'],correct:0}
+];
+
+function loadQuiz(){
+document.getElementById('questions').innerHTML=quiz.map((q,i)=>'<div class="card"><b>'+(i+1)+'. '+q.q+'</b>'+q.a.map((a,j)=>'<label style="display:block;margin:12px"><input type="radio" name="q'+i+'" value="'+j+'" style="width:auto"> '+a+'</label>').join('')+'</div>').join('');
+}
+function markQuiz(){
+let score=0;
+quiz.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected&&Number(selected.value)===q.correct)score++;
+});
+let r=document.getElementById('quizResult');
+r.classList.remove('hidden');
+r.innerHTML='<h3>Your score: '+score+'/5</h3>'+(score===5?'Excellent work!':'Keep learning and try again.') ;
+}
+loadQuiz();
+</script>
+</body>
+</html>
